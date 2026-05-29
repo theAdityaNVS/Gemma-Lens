@@ -42,50 +42,11 @@ function cleanJsonResponse(rawText) {
   return cleaned.trim();
 }
 
-/**
- * Queries Gemini API (AI Studio)
- */
-async function queryGemini(concept, realm, apiKey, model = 'gemini-1.5-flash') {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-  
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      contents: [
-        {
-          role: 'user',
-          parts: [
-            { text: `${SYSTEM_PROMPT}\n\n${buildUserPrompt(concept, realm)}` }
-          ]
-        }
-      ],
-      generationConfig: {
-        responseMimeType: 'application/json'
-      }
-    })
-  });
-
-  if (!response.ok) {
-    const errData = await response.json().catch(() => ({}));
-    throw new Error(errData?.error?.message || `Gemini API responded with status ${response.status}`);
-  }
-
-  const data = await response.json();
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!text) {
-    throw new Error("Empty response received from Gemini API.");
-  }
-
-  return JSON.parse(cleanJsonResponse(text));
-}
 
 /**
  * Queries local Ollama instance
  */
-async function queryOllama(concept, realm, endpointUrl = 'http://localhost:11434', model = 'gemma2') {
+async function queryOllama(concept, realm, endpointUrl = 'http://localhost:11434', model = 'gemma-4') {
   const cleanUrl = `${endpointUrl.replace(/\/$/, '')}/api/generate`;
   
   const response = await fetch(cleanUrl, {
@@ -116,7 +77,7 @@ async function queryOllama(concept, realm, endpointUrl = 'http://localhost:11434
 /**
  * Queries local LM Studio instance
  */
-async function queryLMStudio(concept, realm, endpointUrl = 'http://localhost:1234', model = 'google/gemma-4-e4b') {
+async function queryLMStudio(concept, realm, endpointUrl = 'http://localhost:1234', model = 'gemma-4') {
   // Route via local Vite server proxy when using default localhost port to bypass browser CORS preflight blocks
   let cleanUrl;
   if (endpointUrl.includes('localhost:1234') || endpointUrl.includes('127.0.0.1:1234')) {
@@ -168,15 +129,10 @@ async function queryLMStudio(concept, realm, endpointUrl = 'http://localhost:123
  * Unified interface to generate metaphor explanation
  */
 export async function generateMetaphor(concept, realm, settings) {
-  if (settings.mode === 'gemini') {
-    if (!settings.apiKey) {
-      throw new Error("Gemini API Key is missing. Please add it in settings.");
-    }
-    return await queryGemini(concept, realm, settings.apiKey, settings.geminiModel || 'gemini-1.5-flash');
-  } else if (settings.mode === 'ollama') {
-    return await queryOllama(concept, realm, settings.ollamaUrl || 'http://localhost:11434', settings.ollamaModel || 'gemma2');
+  if (settings.mode === 'ollama') {
+    return await queryOllama(concept, realm, settings.ollamaUrl || 'http://localhost:11434', settings.ollamaModel || 'gemma-4');
   } else if (settings.mode === 'lmstudio') {
-    return await queryLMStudio(concept, realm, settings.lmstudioUrl || 'http://localhost:1234', settings.lmstudioModel || 'google/gemma-4-e4b');
+    return await queryLMStudio(concept, realm, settings.lmstudioUrl || 'http://localhost:1234', settings.lmstudioModel || 'gemma-4');
   } else {
     throw new Error("Unsupported generation mode selected.");
   }

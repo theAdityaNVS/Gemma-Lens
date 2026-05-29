@@ -33,13 +33,12 @@ Gemma Lens provides three distinct disclosure levels to ensure comprehensive und
 
 ---
 
-## 🔌 Triple API Backend Connectivity
+## 🔌 Local Gemma 4 Backend Connectivity
 
 To lens *any custom phrase or technical concept in the universe*, Gemma Lens features an overlay modal (`⚡ Connection Settings` in the top right) to connect with:
 
-1. **Google Gemini API**: High-speed direct client-to-server connection using a free API Key from Google AI Studio.
-2. **Local Ollama Server**: Hook directly into a locally running model (`gemma2`, `gemma2:2b`, `gemma2:9b`) at `http://localhost:11434`.
-3. **Local LM Studio Server (Gemma 4 Showcase)**: Connect directly to a locally running alchemical brain like **Gemma 4** (`google/gemma-4-e4b`) served locally via LM Studio's standard Chat Web Server (`http://localhost:1234/api/v1/chat`). This showcases the model's high-speed localized inference and advanced creative logical capacities!
+1. **Local Ollama Server**: Hook directly into your locally running **Gemma 4** model (pulled via `ollama pull gemma-4`) at `http://localhost:11434`.
+2. **Local LM Studio Server**: Connect directly to your locally running **Gemma 4** model (e.g. `gemma-4` or custom quantized versions) loaded in LM Studio and served via LM Studio's standard chat server (`http://localhost:1234`). This showcases the model's high-speed localized inference and advanced creative logical capacities!
 
 ---
 
@@ -51,6 +50,22 @@ To solve this, Gemma Lens implements a **Vite Server-Side Reverse Proxy**:
 * **Backend Forwarding**: The Vite server configuration in `vite.config.js` sets up a relative proxy endpoint `/lmstudio-proxy` pointing to `http://localhost:1234`.
 * **Dynamic Rerouting**: When `api.js` detects a request targeting the default `localhost:1234` server, it transparently rewrites the URL to use this relative path.
 * **Result**: Browser CORS preflight checks are bypassed (since it stays on origin `localhost:3000`), allowing seamless, zero-config connections to your local **Gemma 4** model!
+
+---
+
+## 📸 Interface Showcases
+
+### 1. Unified Concept Explainer Dashboard
+The interface maps complex parameters (e.g. attention networks, superposition states) onto custom-styled, interactive visualizer widgets:
+
+![Unified Dashboard Layout](./assets/screenshot_dashboard.png)
+
+### 2. Local Ollama & LM Studio Integration
+Seamlessly switch between local AI backends targeting your offline **Gemma 4** model:
+
+| Local Ollama Setup | LM Studio Setup |
+| --- | --- |
+| ![Ollama Config](./assets/screenshot_ollama.png) | ![LM Studio Config](./assets/screenshot_lmstudio.png) |
 
 ---
 
@@ -81,6 +96,6 @@ pnpm run build
 ---
 
 ## 📜 Credits & License
-Developed for the **Build by Gemma Hackathon** by **Claude Nadamuni** (claude.nadamuni@gmail.com).
+Developed for the **Build by Gemma Hackathon** by **Aditya Nadamuni** (claude.nadamuni@gmail.com).
 
 *License: MIT. Design System built on Antigravity Premium Dark guidelines.*

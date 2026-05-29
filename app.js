@@ -11,12 +11,10 @@ const state = {
   currentData: null,
   settings: {
     mode: 'demo',
-    apiKey: '',
-    geminiModel: 'gemini-1.5-flash',
     ollamaUrl: 'http://localhost:11434',
-    ollamaModel: 'gemma2',
+    ollamaModel: 'gemma-4',
     lmstudioUrl: 'http://localhost:1234',
-    lmstudioModel: 'google/gemma-4-e4b'
+    lmstudioModel: 'gemma-4'
   }
 };
 
@@ -47,11 +45,8 @@ const appModeTag = document.getElementById('app-mode-tag');
 
 // Modal Form Nodes
 const modeBtns = settingsModal.querySelectorAll('.mode-btn');
-const geminiSettings = document.getElementById('gemini-settings-section');
 const ollamaSettings = document.getElementById('ollama-settings-section');
 const lmstudioSettings = document.getElementById('lmstudio-settings-section');
-const geminiKeyInput = document.getElementById('gemini-key-input');
-const geminiModelSelect = document.getElementById('gemini-model-select');
 const ollamaUrlInput = document.getElementById('ollama-url-input');
 const ollamaModelInput = document.getElementById('ollama-model-input');
 const lmstudioUrlInput = document.getElementById('lmstudio-url-input');
@@ -80,24 +75,20 @@ function loadSettings() {
   }
   
   // Update Modal inputs
-  geminiKeyInput.value = state.settings.apiKey || '';
-  geminiModelSelect.value = state.settings.geminiModel || 'gemini-1.5-flash';
   ollamaUrlInput.value = state.settings.ollamaUrl || 'http://localhost:11434';
-  ollamaModelInput.value = state.settings.ollamaModel || 'gemma2';
+  ollamaModelInput.value = state.settings.ollamaModel || 'gemma-4';
   lmstudioUrlInput.value = state.settings.lmstudioUrl || 'http://localhost:1234';
-  lmstudioModelInput.value = state.settings.lmstudioModel || 'google/gemma-4-e4b';
+  lmstudioModelInput.value = state.settings.lmstudioModel || 'gemma-4';
   
   updateAppModeDisplay();
 }
 
 // Save Settings to LocalStorage
 function saveSettings() {
-  state.settings.apiKey = geminiKeyInput.value.trim();
-  state.settings.geminiModel = geminiModelSelect.value.trim() || 'gemini-1.5-flash';
   state.settings.ollamaUrl = ollamaUrlInput.value.trim() || 'http://localhost:11434';
-  state.settings.ollamaModel = ollamaModelInput.value.trim() || 'gemma2';
+  state.settings.ollamaModel = ollamaModelInput.value.trim() || 'gemma-4';
   state.settings.lmstudioUrl = lmstudioUrlInput.value.trim() || 'http://localhost:1234';
-  state.settings.lmstudioModel = lmstudioModelInput.value.trim() || 'google/gemma-4-e4b';
+  state.settings.lmstudioModel = lmstudioModelInput.value.trim() || 'gemma-4';
   
   localStorage.setItem('gemma_lens_config', JSON.stringify(state.settings));
   updateAppModeDisplay();
@@ -116,11 +107,7 @@ function saveSettings() {
 // Update App Mode Header Label
 function updateAppModeDisplay() {
   const mode = state.settings.mode;
-  if (mode === 'gemini') {
-    appModeTag.textContent = 'Gemini Live';
-    appModeTag.style.color = 'var(--accent-cyan)';
-    appModeTag.style.borderColor = 'var(--accent-cyan-glow)';
-  } else if (mode === 'ollama') {
+  if (mode === 'ollama') {
     appModeTag.textContent = 'Ollama Local';
     appModeTag.style.color = 'var(--accent-amber)';
     appModeTag.style.borderColor = 'rgba(255, 158, 0, 0.3)';
@@ -145,7 +132,6 @@ function updateAppModeDisplay() {
     }
   });
 
-  geminiSettings.style.display = (mode === 'gemini') ? 'flex' : 'none';
   ollamaSettings.style.display = (mode === 'ollama') ? 'flex' : 'none';
   lmstudioSettings.style.display = (mode === 'lmstudio') ? 'flex' : 'none';
 }
@@ -320,14 +306,14 @@ async function handleIgniteLens() {
       // Guide user that demo mode requires preset list, or they can switch to Live API Mode
       setTimeout(() => {
         scanningShutter.classList.remove('active');
-        alert(`"${queryTerm}" is a custom term! To lens any phrase in the universe, click "Connection Settings" at the top and configure a Gemini API key or a local Ollama server. Let me load a standard preset for now!`);
+        alert(`"${queryTerm}" is a custom term! To lens any phrase in the universe, click "Connection Settings" at the top and connect to your local Ollama server or LM Studio instance. Let me load a standard preset for now!`);
         selectPreset(Object.keys(presets)[0]);
       }, 500);
       return;
     }
   }
 
-  // Live Query Execution (Gemini or local Ollama)
+  // Live Query Execution (Local Ollama or LM Studio)
   try {
     const result = await generateMetaphor(queryTerm, state.selectedRealm, state.settings);
     

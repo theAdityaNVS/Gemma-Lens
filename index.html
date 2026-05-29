@@ -6,9 +6,9 @@
   
   <!-- SEO Optimization -->
   <title>Gemma Lens | Dynamic Metaphor Explainer & Concept Magnifier</title>
-  <meta name="description" content="Translate highly complex, technical, or academic concepts into beautiful, relatable everyday analogies. Powered by Gemma models and Google Gemini API.">
-  <meta name="keywords" content="Gemma, Gemini, Metaphors, Analogies, Quantum Entanglement, Explainers, AI Education, Tech Explainer">
-  <meta name="author" content="Claude Nadamuni">
+  <meta name="description" content="Translate highly complex, technical, or academic concepts into beautiful, relatable everyday analogies. Powered by local Gemma 4 models.">
+  <meta name="keywords" content="Gemma, Gemma 4, Metaphors, Analogies, Quantum Entanglement, Explainers, AI Education, Tech Explainer, Ollama, LM Studio">
+  <meta name="author" content="Aditya Nadamuni">
   
   <!-- Stylesheets -->
   <link rel="stylesheet" href="./style.css">
@@ -186,7 +186,7 @@
     <!-- Footer -->
     <footer>
       <p>Gemma Lens Explainer • Built with 💜 for the <strong>Build by Gemma Hackathon</strong></p>
-      <p style="margin-top: 5px; color: var(--text-dark);">Powered by Gemini 1.5 & Local Gemma Models • Developer: <a href="mailto:claude.nadamuni@gmail.com">Claude Nadamuni</a></p>
+      <p style="margin-top: 5px; color: var(--text-dark);">Powered by Local Gemma 4 Models (Ollama & LM Studio) • Developer: <a href="mailto:claude.nadamuni@gmail.com">Aditya Nadamuni</a></p>
     </footer>
 
   </div>
@@ -205,26 +205,12 @@
           <label class="form-label">Generation Backend Mode</label>
           <div class="mode-selector-grid" role="radiogroup" aria-label="API Connection modes">
             <button class="mode-btn active" data-mode="demo" role="radio" aria-checked="true">🎨 Demo Presets</button>
-            <button class="mode-btn" data-mode="gemini" role="radio" aria-checked="false">🌟 Gemini API</button>
             <button class="mode-btn" data-mode="ollama" role="radio" aria-checked="false">🦙 Local Ollama</button>
             <button class="mode-btn" data-mode="lmstudio" role="radio" aria-checked="false">💻 LM Studio</button>
           </div>
           <span class="help-text">
-            <strong>Demo Presets</strong> offers highly structured, zero-latency explanations for curated hackathon concepts. Switch to **Gemini API**, **Ollama**, or **LM Studio** to lens any custom phrase in the universe.
+            <strong>Demo Presets</strong> offers highly structured, zero-latency explanations for curated hackathon concepts. Switch to **Ollama** or **LM Studio** to lens any custom phrase in the universe using your local **Gemma 4** model.
           </span>
-        </div>
-
-        <!-- Google Gemini Settings -->
-        <div id="gemini-settings-section" style="display: none;" class="form-group">
-          <div class="form-group">
-            <label class="form-label" for="gemini-key-input">Gemini AI Studio API Key</label>
-            <input type="password" id="gemini-key-input" class="form-input" placeholder="AIzaSy...">
-            <span class="help-text">Your API key is stored locally in your browser's localStorage and never leaves your machine. Get a free key at Google AI Studio.</span>
-          </div>
-          <div class="form-group" style="margin-top: 0.5rem;">
-            <label class="form-label" for="gemini-model-select">Model Version</label>
-            <input type="text" id="gemini-model-select" class="form-input" value="gemini-1.5-flash">
-          </div>
         </div>
 
         <!-- Local Ollama Settings -->
@@ -235,8 +221,8 @@
           </div>
           <div class="form-group" style="margin-top: 0.5rem;">
             <label class="form-label" for="ollama-model-input">Ollama Model Name</label>
-            <input type="text" id="ollama-model-input" class="form-input" value="gemma2">
-            <span class="help-text">Make sure Ollama is running (`ollama serve`) and you have downloaded your model (`ollama pull gemma2` or `gemma2:2b`).</span>
+            <input type="text" id="ollama-model-input" class="form-input" value="gemma-4">
+            <span class="help-text">Make sure Ollama is running (`ollama serve`) and you have downloaded your Gemma 4 model (`ollama pull gemma-4`).</span>
           </div>
         </div>
 
@@ -248,8 +234,8 @@
           </div>
           <div class="form-group" style="margin-top: 0.5rem;">
             <label class="form-label" for="lmstudio-model-input">Model Identifier</label>
-            <input type="text" id="lmstudio-model-input" class="form-input" value="google/gemma-4-e4b">
-            <span class="help-text">Make sure LM Studio is running on local port `1234` and your selected model is active.</span>
+            <input type="text" id="lmstudio-model-input" class="form-input" value="gemma-4">
+            <span class="help-text">Make sure LM Studio is running on local port `1234` and your local **Gemma 4** model is loaded.</span>
           </div>
         </div>
 

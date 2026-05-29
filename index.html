@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Optimization -->
+  <title>Gemma Lens | Dynamic Metaphor Explainer & Concept Magnifier</title>
+  <meta name="description" content="Translate highly complex, technical, or academic concepts into beautiful, relatable everyday analogies. Powered by Gemma models and Google Gemini API.">
+  <meta name="keywords" content="Gemma, Gemini, Metaphors, Analogies, Quantum Entanglement, Explainers, AI Education, Tech Explainer">
+  <meta name="author" content="Claude Nadamuni">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    
+    <!-- Navigation Header -->
+    <header>
+      <div class="logo-container">
+        <div class="logo-icon">🔍</div>
+        <div>
+          <span class="logo-text">GEMMA LENS</span>
+          <span class="logo-tag" id="app-mode-tag">Demo Mode</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" id="open-settings-btn" aria-label="Open Connection Settings">
+          ⚡ Connection Settings
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Hero Headpiece -->
+    <main>
+      <section class="hero">
+        <h1 id="main-heading">Demystify Complex Ideas via Familiar Metaphors</h1>
+        <p>Paste a notoriously difficult technical, academic, or scientific term and watch Gemma instantenously translate it into a stunning, relatable analogy.</p>
+      </section>
+
+      <!-- Control Panel Card -->
+      <section class="glass-card" id="search-control-card">
+        <div class="control-panel">
+          
+          <!-- Concept Input Zone -->
+          <div class="form-group">
+            <h2 class="section-label" id="input-label">Select or Type a Concept</h2>
+            <div class="input-container">
+              <input 
+                type="text" 
+                id="concept-input-field" 
+                class="concept-input" 
+                placeholder="Enter a complex term (e.g. Quantum Entanglement, Zero-Knowledge Proofs...)"
+                aria-labelledby="input-label"
+              >
+            </div>
+          </div>
+
+          <!-- Quick Presets chips grid -->
+          <div class="presets-section">
+            <h3 class="section-label">Demo Preset Library</h3>
+            <div class="presets-grid" id="presets-chips-container" role="group" aria-label="Preset scientific concepts">
+              <!-- Dynamically populated chips -->
+            </div>
+          </div>
+
+          <!-- Metaphor Realms selector -->
+          <div class="realms-section">
+            <h3 class="section-label">Choose Metaphor Realm</h3>
+            <div class="realms-grid" id="realms-selector-container" role="radiogroup" aria-label="Metaphor Styles">
+              
+              <!-- Space Realm Card -->
+              <div class="realm-card active" data-realm="space" role="radio" aria-checked="true" tabindex="0">
+                <div class="realm-icon">🚀</div>
+                <div class="realm-info">
+                  <span class="realm-title">Cosmic Voyage</span>
+                  <span class="realm-desc">Spaceships, orbits & black holes</span>
+                </div>
+              </div>
+
+              <!-- Cooking Realm Card -->
+              <div class="realm-card" data-realm="cooking" role="radio" aria-checked="false" tabindex="-1">
+                <div class="realm-icon">🍲</div>
+                <div class="realm-info">
+                  <span class="realm-title">Gourmet Kitchen</span>
+                  <span class="realm-desc">Recipes, baking & flavor ratios</span>
+                </div>
+              </div>
+
+              <!-- Gaming Realm Card -->
+              <div class="realm-card" data-realm="gaming" role="radio" aria-checked="false" tabindex="-1">
+                <div class="realm-icon">🎮</div>
+                <div class="realm-info">
+                  <span class="realm-title">Retro RPG Gaming</span>
+                  <span class="realm-desc">Stats, loot boxes & raid bosses</span>
+                </div>
+              </div>
+
+              <!-- Magic Realm Card -->
+              <div class="realm-card" data-realm="magic" role="radio" aria-checked="false" tabindex="-1">
+                <div class="realm-icon">🔮</div>
+                <div class="realm-info">
+                  <span class="realm-title">Ancient Magic</span>
+                  <span class="realm-desc">Spell circles, runes & alchemy</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Submit Trigger -->
+          <div class="action-container">
+            <button class="btn-primary btn-submit" id="ignite-lens-btn">
+              ✨ FOCUS GEMMA LENS
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Explanation Visualizer Dashboard -->
+      <section class="dashboard-grid" id="explanation-dashboard-grid" style="display: none;">
+        
+        <!-- Left Column: Explanation Layers -->
+        <div class="left-column">
+          
+          <div class="concept-header-details">
+            <h2 class="concept-tagline" id="viz-concept-tagline">Concept Tagline</h2>
+            <p id="viz-concept-description" style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 0.5rem;"></p>
+          </div>
+
+          <!-- Layer 1: Core Definition -->
+          <article class="layer-box" id="definition-layer-card">
+            <span class="layer-badge">Layer 1</span>
+            <h3 class="layer-title">Concise Definition</h3>
+            <p class="layer-text" id="definition-content-text">
+              High school level simplified explanation.
+            </p>
+          </article>
+
+          <!-- Layer 3: Real World Impact -->
+          <article class="layer-box" id="impact-layer-card">
+            <span class="layer-badge">Layer 2</span>
+            <h3 class="layer-title">Real-World Anchor</h3>
+            <p class="layer-text" id="impact-content-text">
+              Why this concept matters in practical technology.
+            </p>
+          </article>
+
+        </div>
+
+        <!-- Right Column: Metaphor Theater -->
+        <div class="right-column">
+          
+          <article class="glass-card theater-card" id="metaphor-theater-card">
+            <div class="theater-header">
+              <span class="theater-badge">🎭 Layer 3: Core Metaphor</span>
+              <span id="current-realm-badge" style="font-size: 0.8rem; color: var(--accent-cyan); font-family: var(--font-mono);">Realms/Space</span>
+            </div>
+            
+            <h3 class="theater-title" id="metaphor-title-text">The Cosmic Twins</h3>
+            <div class="theater-story" id="metaphor-story-text">
+              Detailed narrative of the metaphor story.
+            </div>
+
+            <!-- Metaphor Visualizer Interactive Stage -->
+            <div class="metaphor-stage" id="interactive-metaphor-stage">
+              <!-- Dynamic Widgets or Procedural Orb will render here -->
+              
+              <!-- Local Shutter Loading Overlay -->
+              <div class="scanning-shutter" id="lens-scanning-shutter">
+                <div class="shutter-lens">🔍</div>
+                <div class="shutter-progress">SCANNING CHANNELS...</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>Gemma Lens Explainer • Built with 💜 for the <strong>Build by Gemma Hackathon</strong></p>
+      <p style="margin-top: 5px; color: var(--text-dark);">Powered by Gemini 1.5 & Local Gemma Models • Developer: <a href="mailto:claude.nadamuni@gmail.com">Claude Nadamuni</a></p>
+    </footer>
+
+  </div>
+
+  <!-- Settings Overlay Modal -->
+  <div class="modal-overlay" id="settings-modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">⚙️ Connection Configuration</h2>
+        <button class="modal-close" id="close-settings-btn" aria-label="Close Settings">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- API Mode Select -->
+        <div class="form-group">
+          <label class="form-label">Generation Backend Mode</label>
+          <div class="mode-selector-grid" role="radiogroup" aria-label="API Connection modes">
+            <button class="mode-btn active" data-mode="demo" role="radio" aria-checked="true">🎨 Demo Presets</button>
+            <button class="mode-btn" data-mode="gemini" role="radio" aria-checked="false">🌟 Gemini API</button>
+            <button class="mode-btn" data-mode="ollama" role="radio" aria-checked="false">🦙 Local Ollama</button>
+            <button class="mode-btn" data-mode="lmstudio" role="radio" aria-checked="false">💻 LM Studio</button>
+          </div>
+          <span class="help-text">
+            <strong>Demo Presets</strong> offers highly structured, zero-latency explanations for curated hackathon concepts. Switch to **Gemini API**, **Ollama**, or **LM Studio** to lens any custom phrase in the universe.
+          </span>
+        </div>
+
+        <!-- Google Gemini Settings -->
+        <div id="gemini-settings-section" style="display: none;" class="form-group">
+          <div class="form-group">
+            <label class="form-label" for="gemini-key-input">Gemini AI Studio API Key</label>
+            <input type="password" id="gemini-key-input" class="form-input" placeholder="AIzaSy...">
+            <span class="help-text">Your API key is stored locally in your browser's localStorage and never leaves your machine. Get a free key at Google AI Studio.</span>
+          </div>
+          <div class="form-group" style="margin-top: 0.5rem;">
+            <label class="form-label" for="gemini-model-select">Model Version</label>
+            <input type="text" id="gemini-model-select" class="form-input" value="gemini-1.5-flash">
+          </div>
+        </div>
+
+        <!-- Local Ollama Settings -->
+        <div id="ollama-settings-section" style="display: none;" class="form-group">
+          <div class="form-group">
+            <label class="form-label" for="ollama-url-input">Ollama Server Endpoint</label>
+            <input type="text" id="ollama-url-input" class="form-input" value="http://localhost:11434">
+          </div>
+          <div class="form-group" style="margin-top: 0.5rem;">
+            <label class="form-label" for="ollama-model-input">Ollama Model Name</label>
+            <input type="text" id="ollama-model-input" class="form-input" value="gemma2">
+            <span class="help-text">Make sure Ollama is running (`ollama serve`) and you have downloaded your model (`ollama pull gemma2` or `gemma2:2b`).</span>
+          </div>
+        </div>
+
+        <!-- LM Studio Settings -->
+        <div id="lmstudio-settings-section" style="display: none;" class="form-group">
+          <div class="form-group">
+            <label class="form-label" for="lmstudio-url-input">LM Studio Server Endpoint</label>
+            <input type="text" id="lmstudio-url-input" class="form-input" value="http://localhost:1234">
+          </div>
+          <div class="form-group" style="margin-top: 0.5rem;">
+            <label class="form-label" for="lmstudio-model-input">Model Identifier</label>
+            <input type="text" id="lmstudio-model-input" class="form-input" value="google/gemma-4-e4b">
+            <span class="help-text">Make sure LM Studio is running on local port `1234` and your selected model is active.</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="save-settings-btn" style="padding: 0.6rem 1.5rem; font-size: 0.95rem;">
+          Save Config
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -96,6 +96,6 @@ pnpm run build
 ---
 
 ## 📜 Credits & License
-Developed for the **Build by Gemma Hackathon** by **Aditya Nadamuni** (claude.nadamuni@gmail.com).
+Developed for the **Build by Gemma Hackathon** by **Aditya Nadamuni**.
 
-*License: MIT. Design System built on Antigravity Premium Dark guidelines.*
+*License: MIT.*
